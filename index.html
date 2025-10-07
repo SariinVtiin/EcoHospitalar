@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assistente MTR - Eco Hospitalar</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="container">
+    <!-- LOGO -->
+    <div id="logo-container">
+      <img id="logo" src="logo.png" alt="Logo da Eco Hospitalar">
+    </div>
+
+    <!-- Etapa 1 -->
+    <div id="step1" class="step active">
+      <p class="intro">
+        A <strong>Eco Hospitalar</strong> é especializada na coleta, transporte, tratamento e destinação de resíduos infectantes, garantindo conformidade com a ANVISA, IBAMA, SLU, IBRAM e VISA-DF.<br><br>
+        Nosso compromisso é com a <strong>segurança, o meio ambiente</strong> e a <strong>conformidade</strong>.
+      </p>
+      <p>Selecione o Estado:</p>
+      <select id="estado">
+        <option value="" disabled selected>Selecione uma opção</option>
+        <option value="DF">Distrito Federal</option>
+        <option value="GO">Goiás</option>
+      </select>
+      <div class="buttons">
+        <button onclick="nextStep(2)">Próximo</button>
+      </div>
+    </div>
+
+    <!-- Etapa 2 -->
+    <div id="step2" class="step hidden">
+      <p>Selecione a Cidade / Região Administrativa:</p>
+      <select id="cidade">
+        <option value="" disabled selected>Selecione uma opção</option>
+      </select>
+      <div class="buttons">
+        <button onclick="nextStep(3)">Próximo</button>
+      </div>
+    </div>
+
+    <!-- Etapa 3 -->
+    <div id="step3" class="step hidden">
+      <p>Selecione o Grupo:</p>
+      <select id="grupo">
+        <option value="" disabled selected>Selecione uma opção</option>
+        <option value="A">Grupo A</option>
+        <option value="B">Grupo B</option>
+        <option value="E">Grupo E</option>
+      </select>
+      <div class="buttons">
+        <button onclick="nextStep(4)">Próximo</button>
+      </div>
+    </div>
+
+    <!-- Etapa 4 -->
+    <div id="step4" class="step hidden">
+      <p>Já possui cadastro no SINIR?</p>
+      <div class="buttons">
+        <button onclick="mostrarInfo(true)">Sim</button>
+        <button onclick="mostrarInfo(false)">Não</button>
+      </div>
+    </div>
+
+    <!-- Etapa 5 -->
+    <div id="step5" class="step hidden">
+      <h3>Dados para emissão do MTR</h3>
+      <div id="info" class="info-box"></div>
+      <div class="buttons">
+        <button onclick="resetForm()">Realizar nova consulta</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Botão flutuante de RECOMEÇAR -->
+  <button id="restartBtn" onclick="resetForm()" title="Recomeçar">↻</button>
+
+  <!-- Botão flutuante de AJUDA -->
+  <div id="help-container">
+    <button id="helpBtn" onclick="toggleHelp()" title="Ajuda">?</button>
+    <div id="helpBox" class="hidden">
+      <a href="#" onclick="showTutorial()">🎥 Tutorial</a>
+      <a href="#" onclick="showSobreNos()">🏢 Sobre nós</a>
+      <a href="#" onclick="showContatos()">📞 Contatos</a>
+    </div>
+  </div>
+
+  <!-- Modal personalizado -->
+  <div id="modalOverlay" class="hidden">
+    <div id="modalBox">
+      <button id="closeModal" onclick="closeModal()">✖</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

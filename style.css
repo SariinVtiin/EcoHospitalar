@@ -1,0 +1,244 @@
+/* ===== Configuração base ===== */
+.hidden {
+  display: none !important;
+}
+
+body {
+  font-family: "Nunito", sans-serif;
+  background: url("img.webp") center/cover no-repeat fixed;
+  color: #333;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  margin: 0;
+  min-height: 100vh;
+  overflow-y: auto;
+  padding-top: 8vh;
+  padding-bottom: 8vh;
+}
+
+/* ===== Caixa principal ===== */
+#container {
+  background: rgba(255, 255, 255, 0.50);
+  backdrop-filter: blur(12px);
+  padding: 3rem 2.5rem;
+  border-radius: 20px;
+  box-shadow: 0 6px 25px rgba(0,0,0,0.25);
+  width: 95%;
+  max-width: 750px;
+  box-sizing: border-box;
+}
+
+/* ===== Logo ===== */
+#logo-container {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+#logo {
+  max-width: 200px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+/* ===== Textos ===== */
+h3 {
+  color: #007d41;
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+p.intro {
+  font-size: 0.95rem;
+  text-align: justify;
+  color: #444;
+  margin-bottom: 1.5rem;
+}
+
+/* ===== Select ===== */
+select {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  margin-top: 10px;
+  font-size: 1rem;
+  background-color: #fff;
+  color: #555;
+}
+select:invalid {
+  color: #aaa;
+  font-style: italic;
+}
+
+/* ===== Botões ===== */
+button {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  margin-top: 10px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s;
+  background-color: #007d41;
+  color: white;
+}
+button:hover {
+  background-color: #005c2f;
+  transform: scale(1.03);
+}
+
+/* ===== Tabelas ===== */
+.info-section {
+  margin-top: 1.5rem;
+}
+.info-section h4 {
+  font-size: 1rem;
+  color: #007d41;
+  border-bottom: 1px solid #ccc;
+  padding-bottom: 4px;
+  margin-bottom: 8px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 10px;
+}
+table td {
+  border-bottom: 1px solid #eee;
+  padding: 6px 4px;
+  font-size: 0.95rem;
+}
+table td:first-child {
+  font-weight: 600;
+  width: 35%;
+  color: #444;
+}
+
+/* ===== Botão flutuante (recomeçar) ===== */
+#restartBtn {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  background: #007d41;
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  width: 55px;
+  height: 55px;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+  transition: transform 0.3s, background 0.3s;
+  z-index: 10;
+}
+#restartBtn:hover {
+  background: #005c2f;
+  transform: rotate(180deg);
+}
+
+/* ===== Botão de ajuda ===== */
+#help-container {
+  position: fixed;
+  bottom: 25px;
+  left: 25px;
+  z-index: 20;
+}
+#helpBtn {
+  background: #007d41;
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  width: 55px;
+  height: 55px;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+  transition: transform 0.3s, background 0.3s;
+}
+#helpBtn:hover {
+  background: #005c2f;
+  transform: rotate(20deg);
+}
+#helpBox {
+  position: absolute;
+  bottom: 70px;
+  left: 0;
+  background: rgba(255,255,255,0.95);
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+  padding: 10px 0;
+  width: 180px;
+}
+#helpBox a {
+  display: block;
+  padding: 8px 15px;
+  color: #007d41;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background 0.3s;
+}
+#helpBox a:hover {
+  background: rgba(0,125,65,0.1);
+}
+
+/* ===== Modal personalizado ===== */
+#modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(5px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+}
+#modalBox {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 16px;
+  padding: 2rem;
+  width: 90%;
+  max-width: 600px;
+  box-shadow: 0 6px 30px rgba(0, 0, 0, 0.3);
+  position: relative;
+  animation: fadeIn 0.4s ease;
+}
+#closeModal {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: none;
+  border: none;
+  font-size: 1.3rem;
+  cursor: pointer;
+  color: #007d41;
+  transition: transform 0.3s;
+}
+#closeModal:hover {
+  transform: rotate(90deg);
+}
+#modalContent {
+  margin-top: 1rem;
+  font-size: 1rem;
+  color: #333;
+  text-align: justify;
+}
+#modalContent h3 {
+  color: #007d41;
+  text-align: center;
+}
+#modalContent iframe {
+  width: 100%;
+  height: 315px;
+  border: none;
+  border-radius: 10px;
+  margin-top: 10px;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
